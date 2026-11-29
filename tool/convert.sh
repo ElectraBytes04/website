@@ -44,6 +44,8 @@ convert()
       _PGPATH="${2:-$_SITE/pages}"
       _RSTSRC="${3:-$_PGPATH/rstsrc}"
 
+      _space=" "
+
       for rstfile in "${_RSTSRC}"/*/*/*.rst
       do
             [ -e "$rstfile" ] || continue
@@ -56,7 +58,8 @@ convert()
 
             mkdir -pv "${htmlfile%/*}"
 
-            pgtitle="$(sed -n '6p' "$rstfile") - $(sed -n '2p' "$rstfile")"
+            pgtitle="$(sed -n '7p' "$rstfile") - $(sed -n '2p' "$rstfile")"
+            echo $pgtitle
             indexref="<li><a href=${site_htmlfile}>${pgtitle}</a></li>"
 
             printf 'Converting file: %s to HTML ...\n' "$rstfile"
@@ -86,14 +89,14 @@ convert()
       $earg $eflg_files
 
       htmlline='<h2 id="pages">Pages<\/h2><ul class="unbullet">'
-      sed -i "/$htmlline/,/<\/ul>/{//!d}" index.html
+      sed -i "/${htmlline}/,/<\/ul>/{//!d}" index.html
 
       sort -t '>' -k 3,3 -o ref.tmp ref.tmp
 
       cat ref.tmp | while read -r line
       do
-            sed "/$htmlline/a\\
-$indent$line" index.html > index.tmp && mv index.tmp index.html
+            sed "/${htmlline}/a\\
+${indent}${line}" index.html > index.tmp && mv index.tmp index.html
       done
       rm ref.tmp
 }

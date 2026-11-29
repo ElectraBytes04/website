@@ -3,11 +3,11 @@ Site Updates! Me Updates! Projects!
 ===================================
 .. class:: sub
 
-Last Modified:
-2026-11-27
+      Last Modified:
+      2026-11-27
 
-Released:
-2026-11-27
+      Released:
+      2026-11-27
 
 ------
 

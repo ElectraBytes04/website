@@ -17,6 +17,11 @@ convert="${0%/*}"/convert.sh
 sh "$check" || exit
 sh "$convert" $@
 
+dateline='<div class="page-note" style="text-align:center;">'
+sed -i "/${dateline}/,/<\/div>/{//!d}" index.html
+sed -i "/${dateline}/a\\
+Site last updated on: $(date -uR)" index.html
+
 printf "At this point, it is recommended that you pause the script (^Z) and \
 make any changes to files that you want before continuing.
 The next step will commit your changes, and you will be asked to push.\
@@ -29,7 +34,7 @@ git add -A
 
 printf "Committing changes ...\n"
 printf "Commit message is date, with format YYYY-MM-DD\n"
-commitdate=`date +'%Y-%m-%d'`
+commitdate=`date -I`
 git commit -m "$commitdate"
 
 printf "The script will stop here. Push manually if you wish.\n"
